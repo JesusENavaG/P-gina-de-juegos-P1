@@ -1,0 +1,141 @@
+/* ==========================================================================
+   NEON SURVIVOR · estilos (juego 5)
+   --------------------------------------------------------------------------
+   Barras de vida/XP sobre el escenario y el selector de mejoras
+   (3 cartas) con aspecto neón. Pensado para verse bien a 390 px.
+   ========================================================================== */
+
+/* ------------------------------------------------------------ escenario */
+.stage--survivor{
+  width:100%;max-width:960px;aspect-ratio:16/9;background:#04050c;
+  border-color:rgba(255,45,149,.42);
+  box-shadow:0 0 38px rgba(255,45,149,.22);
+}
+.stage--survivor canvas{height:100%}
+
+/* ------------------------------------------- barras de vida y XP (HTML) */
+.bars{
+  display:flex;gap:10px;width:100%;max-width:960px;
+}
+.hud-bar{
+  position:relative;flex:1;min-width:0;height:17px;overflow:hidden;
+  border-radius:9px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  box-shadow:0 0 14px rgba(34,211,238,.12) inset;
+}
+.hp-fill,.xp-fill{
+  position:absolute;left:0;top:0;bottom:0;width:100%;
+  transition:width .18s linear;
+}
+.hp-fill{
+  background:linear-gradient(90deg,#ff2d95,#ff8ac4);
+  box-shadow:0 0 16px rgba(255,45,149,.85);
+}
+.xp-fill{
+  background:linear-gradient(90deg,#22d3ee,#a855f7);
+  box-shadow:0 0 16px rgba(168,85,247,.75);
+}
+.hud-bar span{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-d);font-size:9.5px;letter-spacing:1.4px;
+  color:#fff;text-shadow:0 0 7px rgba(0,0,0,.95);white-space:nowrap;
+}
+
+/* ------------------------------------- overlay: selector de mejoras */
+.ovl-level{gap:9px;padding:14px 16px}
+.up-cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  width:100%;max-width:620px;
+}
+.up-card{
+  --c:var(--magenta);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:6px;padding:15px 10px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  color:var(--txt);font-family:var(--f-b);
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.up-card[hidden]{display:none}
+.up-card:hover,.up-card:focus-visible{
+  border-color:var(--c);
+  box-shadow:0 0 22px var(--c),0 0 44px rgba(255,255,255,.06) inset;
+  transform:translateY(-3px);
+  outline:none;
+}
+.up-card:active{transform:translateY(0) scale(.97)}
+.up-ico{
+  font-size:27px;line-height:1;
+  filter:drop-shadow(0 0 9px var(--c));
+}
+.up-name{
+  font-family:var(--f-d);font-size:12.5px;letter-spacing:.6px;
+  color:var(--c);text-shadow:0 0 12px var(--c);
+}
+.up-tag{
+  font-family:var(--f-d);font-size:8.5px;letter-spacing:1.2px;
+  color:var(--muted);border:1px solid var(--line);
+  border-radius:20px;padding:2px 9px;white-space:nowrap;
+}
+.up-tag.new{
+  color:var(--lime);border-color:rgba(163,230,53,.55);
+  text-shadow:0 0 10px rgba(163,230,53,.7);
+}
+.up-desc{
+  display:block;margin:0;text-align:center;
+  font-size:12.5px;line-height:1.32;color:var(--muted);
+}
+
+/* ------------------------------- selector de dificultad (pantalla inicio) */
+.stage--survivor .diff-row{margin:6px 0 2px}
+
+/* ------------------------------------------------------- móvil / 390 px */
+@media (max-width:560px){
+  .bars{gap:7px}
+  .hud-bar{height:15px}
+  .hud-bar span{font-size:8.5px;letter-spacing:.8px}
+
+  .stage--survivor .ovl{padding:9px 8px;gap:5px;overflow-y:auto}
+  .stage--survivor .ovl h3{letter-spacing:1px}
+  .stage--survivor .ovl p{font-size:13.5px;line-height:1.3}
+  .stage--survivor .ovl .ovl-title{font-size:clamp(22px,6vw,34px)}
+  .stage--survivor .ovl .ovl-title.small{font-size:clamp(15px,4vw,22px)}
+  .stage--survivor .ovl-kicker{font-size:8.5px;letter-spacing:3px}
+  .stage--survivor .ovl-keys{font-size:8.5px;letter-spacing:1.6px}
+  .stage--survivor .ovl .btn{padding:9px 15px;font-size:11.5px}
+  .stage--survivor .ovl .row{margin-top:6px;gap:8px}
+  .stage--survivor .ovl .big{font-size:clamp(30px,9vw,46px)}
+  .stage--survivor .ovl-sub{font-size:13px}
+  .stage--survivor .ovl .record{font-size:12px;letter-spacing:1.4px}
+  .stage--survivor .ovl .coins{font-size:14px}
+  .stage--survivor .ovl-ach{font-size:9px;letter-spacing:.8px}
+
+  /* la dificultad debe caber en la pantalla de inicio (el escenario solo
+     mide ~219 px de alto a 390 px de ancho; el botón sigue con 44 px) */
+  .stage--survivor .diff-row{margin:2px 0 0;gap:5px}
+  .stage--survivor .diff-btn{min-width:76px;padding:6px 8px;font-size:10.5px;letter-spacing:.05em}
+  .stage--survivor .diff-btn small{font-size:8px;margin-top:2px;letter-spacing:0}
+
+  /* las 3 cartas se estrechan en vez de apilarse: el escenario solo mide
+     ~219 px de alto a 390 px de ancho */
+  .ovl-level{gap:4px;padding:7px 6px}
+  .up-cards{gap:6px;max-width:100%}
+  .up-card{gap:3px;padding:8px 4px;border-radius:10px}
+  .up-ico{font-size:19px}
+  .up-name{font-size:9.5px;letter-spacing:.2px}
+  .up-tag{font-size:7.5px;padding:1px 5px;letter-spacing:.4px}
+  .up-desc{font-size:9.5px;line-height:1.2;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+}
+
+/* pantallas muy estrechas: las cartas se apilan y el overlay rola */
+@media (max-width:360px){
+  .up-cards{grid-template-columns:1fr;gap:5px}
+  .up-card{flex-direction:row;justify-content:flex-start;gap:8px;padding:7px 9px}
+  .up-card .up-desc{display:none}
+  .up-name{font-size:11px}
+  .up-tag{margin-left:auto}
+}

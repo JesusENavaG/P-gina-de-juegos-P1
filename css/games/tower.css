@@ -1,0 +1,27 @@
+/* ==========================================================================
+   NEON DEFENSE · estilos propios (selector de dificultad y móvil)
+   --------------------------------------------------------------------------
+   El escenario (.stage--td, 16:10) y el HUD viven en css/styles.css; aquí
+   solo se compacta la pantalla de inicio con el selector de dificultad
+   para que quepa a 390 px de ancho (el escenario mide ~244 px de alto).
+   ========================================================================== */
+
+.stage--td .diff-row{margin:10px 0 2px}
+
+@media (max-width:560px){
+  .stage--td .ovl{padding:9px 8px;gap:5px;overflow-y:auto}
+  .stage--td .ovl p{font-size:13.5px;line-height:1.3}
+  .stage--td .ovl p.ovl-keys{font-size:8.5px;letter-spacing:1.4px}
+  .stage--td .ovl .ovl-title{font-size:clamp(22px,6vw,34px)}
+  .stage--td .ovl-kicker{font-size:8.5px;letter-spacing:3px}
+  .stage--td .ovl .btn{padding:9px 15px;font-size:11.5px}
+  .stage--td .ovl .row{margin-top:6px;gap:8px}
+  .stage--td .ovl .big{font-size:clamp(30px,9vw,46px)}
+  .stage--td .ovl-sub{font-size:13px}
+  .stage--td .ovl .record{font-size:12px;letter-spacing:1.4px}
+  .stage--td .ovl .coins{font-size:14px}
+  .stage--td .ovl-ach{font-size:9px;letter-spacing:.8px}
+  .stage--td .diff-row{margin:2px 0 0;gap:5px}
+  .stage--td .diff-btn{min-width:76px;padding:6px 8px;font-size:10.5px;letter-spacing:.05em}
+  .stage--td .diff-btn small{font-size:8px;margin-top:2px;letter-spacing:0}
+}

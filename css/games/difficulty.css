@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Selector de dificultad compartido por los juegos.
+   Lo usan desde su pantalla de inicio (overlay "ready"):
+     <div class="diff-row">
+       <button class="diff-btn on" data-diff="normal">NORMAL<small>…</small></button>
+       <button class="diff-btn" data-diff="hard">DIFÍCIL<small>…</small></button>
+       <button class="diff-btn" data-diff="brutal">BRUTAL<small>…</small></button>
+     </div>
+   El botón activo lleva la clase "on". Los botones miden ≥44 px (táctil).
+   ========================================================================== */
+
+.diff-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 14px 0 6px;
+}
+
+.diff-btn {
+  appearance: none;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 92px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font: 600 13px/1.1 var(--f-b);
+  letter-spacing: 0.1em;
+  transition: 0.15s;
+}
+
+.diff-btn small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.75;
+}
+
+.diff-btn:hover {
+  border-color: var(--cyan);
+  color: var(--txt);
+}
+
+.diff-btn.on {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: #04050c;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
+}

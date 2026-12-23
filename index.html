@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NEON ARCADE · Juegos gratis online sin descargas</title>
+<meta name="description" content="Arcade neón con juegos gratis: Suika, Runner infinito y más. Juega desde el navegador en PC o móvil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/games/difficulty.css">
+<link rel="stylesheet" href="css/games/obby.css">
+<link rel="stylesheet" href="css/games/survivor.css">
+<link rel="stylesheet" href="css/games/breakout.css">
+<link rel="stylesheet" href="css/games/tower.css">
+<link rel="stylesheet" href="css/games/runner.css">
+<link rel="stylesheet" href="css/games/suika.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow g1" aria-hidden="true"></div>
+<div class="bg-glow g2" aria-hidden="true"></div>
+<div class="bg-glow g3" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="#inicio">NEON<span>ARCADE</span></a>
+  <nav class="nav">
+    <a href="#inicio">Inicio</a>
+    <a href="#juegos">Juegos</a>
+    <a href="#logros">Logros</a>
+    <a href="#agregar">+ Agregar juego</a>
+  </nav>
+  <div class="user-stats">
+    <div class="stat" title="Tu nivel"><span aria-hidden="true">🚀</span><b id="stat-level">1</b></div>
+    <div class="stat" title="Tus monedas"><span aria-hidden="true">🪙</span><b id="stat-coins">0</b></div>
+    <button class="icon-btn" id="btn-mute" title="Activar / silenciar sonido" aria-label="Sonido">🔊</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="inicio">
+    <span class="eyebrow">JUEGA GRATIS · SIN DESCARGAS · PC Y MÓVIL</span>
+    <h1>Tu arcade <em>neón</em><br>favorito</h1>
+    <p class="lead">Juegos rápidos, adictivos y hechos para el navegador. Entra, juega una partida
+      y sigue acumulando monedas, niveles y logros.</p>
+
+    <div class="hero-cta">
+      <button class="btn btn-primary" id="btn-random">▶ JUGAR AL AZAR</button>
+      <a class="btn btn-ghost" href="#juegos">VER CATÁLOGO</a>
+      <a class="btn btn-ghost" href="#logros">MIS LOGROS</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat"><b id="stat-games">0</b><span>Juegos</span></div>
+      <div class="hstat"><b id="stat-ach">0/0</b><span>Logros</span></div>
+      <div class="hstat"><b id="stat-plays">0</b><span>Partidas</span></div>
+      <div class="hstat"><b id="stat-progress">0%</b><span id="stat-progress-lbl">Nivel 1</span></div>
+    </div>
+    <div class="xpbar"><i id="xp-fill"></i></div>
+  </section>
+
+  <section class="catalog" id="juegos">
+    <div class="section-head">
+      <h2>Catálogo</h2>
+      <div class="search">
+        <input type="search" id="search" placeholder="Buscar juegos, categorías, tags…" aria-label="Buscar juegos">
+      </div>
+    </div>
+
+    <div class="filters" id="filters" role="tablist" aria-label="Filtros"></div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>😵 No hay juegos que coincidan con tu búsqueda.</p>
+  </section>
+
+  <section class="achievements" id="logros">
+    <div class="section-head">
+      <h2>Logros</h2>
+      <span class="ach-count" id="ach-count">0 / 0 desbloqueados</span>
+    </div>
+    <div class="ach-grid" id="ach-grid"></div>
+  </section>
+
+  <section class="howto" id="agregar">
+    <h2>＋ Agregar un juego nuevo</h2>
+    <p class="howto-sub">El catálogo es <b>modular</b>: creas un archivo, lo registras y aparece solo.
+      No hay que tocar el resto de la página.</p>
+
+    <ol class="steps">
+      <li><b>1 ·</b> Crea el archivo <code>js/games/mi-juego.js</code></li>
+      <li><b>2 ·</b> Regístralo con <code>GameRegistry.register({ … })</code></li>
+      <li><b>3 ·</b> Añade esta línea en <code>index.html</code>, antes de <code>app.js</code>:
+        <br><code>&lt;script src="js/games/mi-juego.js"&gt;&lt;/script&gt;</code></li>
+    </ol>
+
+    <pre><code>GameRegistry.register({
+  id: 'mi-juego',                 // único en todo el sitio
+  title: 'Mi Juego',
+  emoji: '🚀',
+  category: 'Acción',
+  difficulty: 'Fácil',            // Fácil | Media | Difícil
+  rating: 4.5,                    // 0 a 5
+  description: 'Texto corto para la tarjeta del catálogo.',
+  color: '#22d3ee',               // color neón de la tarjeta
+  controls: 'Espacio para saltar',
+
+  mount(root, ctx) {
+    // `root` es el div donde va tu juego (canvas, HUD, etc.)
+    root.innerHTML = '&lt;canvas id="c"&gt;&lt;/canvas&gt;';
+    const canvas = root.querySelector('#c');
+
+    let score = 0;
+
+    // cuando el jugador pierda, avísalo así:
+    // const res = ctx.submitScore(score);
+    // res.isRecord  → ¡nuevo récord!
+    // res.coins     → monedas ganadas
+    // res.achievements → logros desbloqueados en esta partida
+
+    // ctx.best    → tu mejor puntuación guardada
+    // ctx.sfx('jump')  → sonido  (jump, coin, merge, hit, over, win, ach)
+    // ctx.setFlag('bandera')  → para logros especiales
+    // ctx.close()  → botón "Salir" dentro del juego
+
+    return {
+      destroy() { /* limpia timers, listeners y rAF aquí */ }
+    };
+  }
+});</code></pre>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-logo">NEON<span>ARCADE</span></div>
+  <p>Hecho con HTML, CSS y JavaScript puro — sin frameworks, sin dependencias.</p>
+  <p class="tiny">Tus monedas, récords y favoritos se guardan en tu navegador (localStorage).</p>
+</footer>
+
+<!-- ================= MODAL DEL JUEGO ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mb-title">
+  <div class="modal-panel" id="modal-panel">
+    <div class="modal-bar">
+      <div class="mb-left">
+        <span class="mb-emoji" id="mb-emoji" aria-hidden="true">🎮</span>
+        <div class="mb-text">
+          <h3 id="mb-title">Juego</h3>
+          <p id="mb-controls"></p>
+        </div>
+      </div>
+      <div class="mb-right">
+        <div class="mb-best">RÉCORD <b id="mb-best">0</b></div>
+        <button class="icon-btn" id="mb-full" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+        <button class="icon-btn" id="mb-close" title="Cerrar (Esc)" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/games/suika.js"></script>
+<script src="js/games/runner.js"></script>
+<script src="js/games/tower.js"></script>
+<script src="js/games/obby.js"></script>
+<script src="js/games/survivor.js"></script>
+<script src="js/games/breakout.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

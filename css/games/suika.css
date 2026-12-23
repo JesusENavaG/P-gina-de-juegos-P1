@@ -1,0 +1,18 @@
+/* ==========================================================================
+   SUIKA GAME · estilos propios (selector de dificultad y móvil)
+   --------------------------------------------------------------------------
+   El escenario (.stage--suika, lienzo 400×560) vive en css/styles.css;
+   aquí se ajusta el selector de dificultad de la pantalla de inicio.
+   ========================================================================== */
+
+.stage--suika .diff-row{margin:10px 0 2px}
+.stage--suika .ovl .row{margin-top:6px}
+
+@media (max-width:420px){
+  .stage--suika .ovl{padding:12px 10px;gap:6px;overflow-y:auto}
+  .stage--suika .ovl p{font-size:14.5px}
+  .stage--suika .ovl .ovl-title{font-size:clamp(24px,7vw,34px)}
+  .stage--suika .diff-row{margin:4px 0 0;gap:6px}
+  .stage--suika .diff-btn{min-width:82px;padding:6px 9px;font-size:11px;letter-spacing:.04em}
+  .stage--suika .diff-btn small{font-size:8.5px}
+}

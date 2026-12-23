@@ -1,0 +1,10 @@
+# Blueprint de Render para NEON ARCADE
+# Sitio 100 % estático: no hay build ni dependencias.
+# En Render: New → Blueprint → elige este repositorio y aplica.
+services:
+  - type: web
+    runtime: static
+    name: neon-arcade
+    plan: free
+    buildCommand: echo "sitio estatico: sin compilacion"
+    staticPublishPath: .
