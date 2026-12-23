@@ -124,6 +124,9 @@ JUEGO1.0/
 │       ├── survivor.js     ← juego 5 · oleadas
 │       └── breakout.js     ← juego 6 · arcade
 ├── SPEC-JUEGOS.md          ← contrato para añadir juegos sin romper nada
+├── render.yaml             ← Blueprint de Render (Static Site, sin build)
+├── scripts/
+│   └── dev-server.js       ← servidor local con recarga automática (Node puro)
 ├── test/
 │   ├── smoke.test.js       ← 36 pruebas del núcleo
 │   ├── dom.test.js         ← 162 pruebas de integración (simula el DOM)
@@ -295,6 +298,40 @@ selectores y HTML.
 `assets.check.js` verifica sin abrir el navegador que todos los `$('#id')` de `app.js`
 existen, que los assets resuelven, que el orden de `<script>` es el correcto y que toda
 clase CSS usada por un juego está definida (revisa `css/styles.css` **y** `css/games/*`).
+
+---
+
+## ⚡ Desarrollo en vivo y publicación
+
+### Servidor local con recarga automática (Node, sin dependencias)
+
+```bash
+node scripts/dev-server.js        # → http://localhost:5173 (abre el navegador)
+```
+
+Sirve la carpeta del proyecto igual que en producción e inyecta un cliente que **recarga
+la página sola** cuando guardas cualquier archivo (HTML, CSS o JS). Opciones:
+`PORT=8080 node scripts/dev-server.js` (otro puerto) y `NO_OPEN=1` (no abrir el navegador).
+No modifica los archivos en disco.
+
+### Publicación en Render (Static Site)
+
+El repositorio incluye `render.yaml`, así que lo más rápido es:
+
+1. En Render: **New → Blueprint** → elige el repositorio `P-gina-de-juegos-P1` → **Apply**.
+   (Blueprint crea el sitio con *runtime* `static` y carpeta de publicación `.`.)
+2. Alternativa manual: **New → Static Site** → conecta el repositorio →
+   *Build Command* vacío → *Publish Directory* `.` → **Create**.
+
+No hay compilación ni variables de entorno: es HTML/CSS/JS puro. Los récords y logros se
+guardan en el `localStorage` de cada navegador (no hay base de datos). Cada `git push` a
+`main` redepliega el sitio automáticamente.
+
+```bash
+git add -A
+git commit -m "descripción del cambio"
+git push
+```
 
 ---
 
