@@ -316,6 +316,8 @@ No modifica los archivos en disco.
 
 ### Publicación en Render (Static Site)
 
+Sitio publicado: **https://neon-arcade-w5vx.onrender.com**
+
 El repositorio incluye `render.yaml`, así que lo más rápido es:
 
 1. En Render: **New → Blueprint** → elige el repositorio `P-gina-de-juegos-P1` → **Apply**.
