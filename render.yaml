@@ -5,6 +5,5 @@ services:
   - type: web
     runtime: static
     name: neon-arcade
-    plan: free
-    buildCommand: echo "sitio estatico: sin compilacion"
+    buildCommand: "echo sitio estatico sin compilacion"
     staticPublishPath: .
